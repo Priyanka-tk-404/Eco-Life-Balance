@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carbon Calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🌍 EcoLife</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="calculator.html" class="active">Calculator</a>
+      <a href="tips.html">Tips</a>
+      <a href="about.html">About</a>
+    </nav>
+     <button id="darkToggle" title="Toggle Dark Mode">🌙</button>
+  </header>
+
+  <main>
+  <section class="calculator-box">
+    <h2>Carbon Footprint Calculator</h2>
+    <form id="carbonForm">
+      <label>Daily Car Travel (km):
+        <input type="number" id="carKm" placeholder="e.g. 15">
+      </label>
+      <label>Electricity Use (kWh):
+        <input type="number" id="electricity" placeholder="e.g. 20">
+      </label>
+      <label>Meat Meals per Week:
+        <input type="number" id="meat" placeholder="e.g. 3">
+      </label>
+      <button type="submit" class="btn">Calculate</button>
+    </form>
+    <div id="result"></div>
+
+    <!-- Small Pie Chart -->
+    <div class="chart-container">
+      <canvas id="calcChart"></canvas>
+    </div>
+  </section>
+</main>
+
+
+  <script src="js/calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco Tips</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🌍 EcoLife</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="tips.html" class="active">Tips</a>
+      <a href="about.html">About</a>
+    </nav>
+     <button id="darkToggle" title="Toggle Dark Mode">🌙</button>
+  </header>
+
+  <main>
+    <h2>Eco-Friendly Impact Breakdown 🌱</h2>
+    <div class="tips-layout">
+      <!-- Chart -->
+      <div class="chart-container large">
+        <canvas id="ecoChart"></canvas>
+      </div>
+
+      <!-- Tips -->
+      <div class="tips-box">
+        <h3>Practical Tips</h3>
+        <ul id="tipsList">
+          <li data-label="Transport 🚗">🚲 Use public transport or cycle instead of cars.</li>
+          <li data-label="Electricity ⚡">💡 Switch to LED bulbs & save energy.</li>
+          <li data-label="Food 🍖">🥗 Reduce meat consumption, try more plant-based meals.</li>
+          <li data-label="Waste ♻️">♻️ Reuse, reduce, and recycle waste.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const ctx = document.getElementById('ecoChart').getContext('2d');
+
+    const ecoChart = new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: ['Transport 🚗', 'Electricity ⚡', 'Food 🍖', 'Waste ♻️'],
+        datasets: [{
+          data: [40, 25, 20, 15],
+          backgroundColor: ['#ff6f61','#4d96ff','#6bcb77','#f9ca24'],
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+
+    // Highlight matching tip when hovering chart
+    document.getElementById('ecoChart').addEventListener('mousemove', function(event) {
+      const points = ecoChart.getElementsAtEventForMode(event, 'nearest', { intersect: true }, false);
+      document.querySelectorAll('#tipsList li').forEach(li => li.classList.remove('highlight'));
+      if (points.length) {
+        const index = points[0].index;
+        const label = ecoChart.data.labels[index];
+        const matchingTip = document.querySelector(`#tipsList li[data-label="${label}"]`);
+        if (matchingTip) matchingTip.classList.add('highlight');
+      }
+    });
+  </script>
+</body>
+</html>
